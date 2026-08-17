@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Detayı - Film Portal</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary border-opacity-25" style="background-color: #0f172a;">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning d-flex align-items-center gap-2 py-2" href="index.html" id="home-link">
+                <i class="fa-solid fa-film"></i> Film Portal
+            </a>
+            
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" id="nav-home">Popüler Filmler</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="genresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Türler
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow border-0" id="genres-menu" aria-labelledby="genresDropdown">
+                            <li><span class="dropdown-item text-muted">Yükleniyor...</span></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <li class="nav-item">
+                        <form class="d-flex align-items-center m-0" id="search-form">
+                            <div class="input-group navbar-search-wrapper rounded-pill overflow-hidden border">
+                                <input type="text" class="form-control border-0 shadow-none bg-transparent text-light ps-3 py-1" placeholder="Film ara..." id="search-input" style="font-size: 0.85rem;">
+                                <button class="btn btn-warning px-3 border-0 fw-semibold d-flex align-items-center justify-content-center" type="submit" id="search-btn" title="Ara" style="height: 34px;">
+                                    <i class="fa-solid fa-magnifying-glass text-dark" style="font-size: 0.85rem;"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light d-flex align-items-center gap-2 py-2" href="favorites.html">
+                            <i class="fa-solid fa-heart text-danger"></i> Favorilerim
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <div id="detailsContainer" class="row g-4 align-items-center"></div>
+
+        <div class="mt-5">
+            <h3 class="fw-bold mb-4">Benzer Filmler</h3>
+            <div id="similarMoviesContainer" class="row g-4"></div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="firebase-config.js"></script>
+   <script src="config.js"></script>
+    <script src="details.js"></script>
+</body>
+</html>

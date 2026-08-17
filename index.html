@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary bg-opacity-10 sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html" id="home-link">
+                <i class="fa-solid fa-film"></i> Film Portal
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="nav-home">Anasayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="favorites-btn">Favorilerim</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <button class="btn btn-secondary dropdown-toggle btn-sm mt-1" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                            Türler
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-dark" id="genres-menu" style="max-height: 300px; overflow-y: auto;">
+                        </ul>
+                    </li>
+                </ul>
+                <form class="d-flex me-3" id="search-form">
+                    <input class="form-control form-control-sm bg-dark text-light border-secondary me-2" type="search" placeholder="Film ara..." id="search-input">
+                </form>
+                <div id="auth-container">      
+                    <a href="auth.html" class="btn btn-outline-warning btn-sm" id="auth-link">
+                        <i class="fa-solid fa-right-to-bracket" id="auth-icon"></i> <span id="auth-text">Giriş Yap</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-5 text-center text-light shadow-lg" id="heroBanner" style="background-size: cover; background-position: center;">
+        <div class="container px-4 px-lg-5 my-5">
+            <div class="text-center text-white">
+                <h1 class="display-4 fw-bolder">Sınırsız Film Keyfi</h1>
+                <p class="lead fw-normal text-white-50 mb-4">En popüler ve güncel filmleri keşfetmeye başla.</p>
+                <form class="d-flex justify-content-center" id="hero-search-form">
+                    <input class="form-control w-50 bg-dark text-light border-secondary shadow-none" type="search" placeholder="Film, dizi veya oyuncu ara..." id="hero-search-input">
+                </form>
+            </div>
+        </div>
+    </header>
+   
+    <main class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <h2 id="category-title" class="fw-bold m-0">Popüler Filmler</h2>
+            
+            <select class="form-select form-select-sm bg-dark text-light border-secondary w-auto" id="sortSelect">
+                <option value="default">Sıralama Seç</option>
+                <option value="rating-desc">Puana Göre (Yüksekten Düşüğe)</option>
+                <option value="date-desc">Yayın Tarihine Göre (Yeniden Eskiye)</option>
+                <option value="date-asc">Yayın Tarihine Göre (Eskiden Yeniye)</option>
+            </select>
+        </div>
+
+        <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-5" id="moviesContainer">
+       
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
